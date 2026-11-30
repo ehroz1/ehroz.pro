@@ -1,6 +1,7 @@
 import { initScenes } from './scenes';
 import './scenes-more';
 import { initMotion } from './motion';
+import { initHero } from './hero';
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
@@ -289,6 +290,9 @@ function startGame() {
 
 /* ── Сцены ── */
 initScenes();
+
+/* ── Первый экран главной: надпись, туннель, иконки (до initMotion — он берёт задержку вступления) ── */
+initHero();
 
 /* ── Плавная прокрутка и появление блоков (после обработчика pagereveal выше) ── */
 initMotion();

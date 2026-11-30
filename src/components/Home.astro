@@ -5,10 +5,10 @@ import { apps, homeUpdated } from '../content/apps';
 import { tr, path, pick, asset, CONTACTS, PLATFORM } from '../i18n';
 import { graph, webpage, appList, website, person, schemaIds } from '../lib/schema';
 import AppWindow from './AppWindow.astro';
-import AppIcon from './AppIcon.astro';
 import Avatar from './Avatar.astro';
 import Icon from './Icon.astro';
 import Footer from './Footer.astro';
+import HeroMark from './HeroMark.astro';
 
 interface Props {
   lang: Lang;
@@ -29,6 +29,10 @@ const jsonld = graph(
   website(site),
   person(site, lang),
 );
+// Иконки, которые пролетают сквозь туннель на первом экране (src/scripts/hero.ts)
+const heroApps = JSON.stringify(
+  apps.map((a) => ({ slug: a.slug, name: a.name, href: path(lang, a.slug), icon: asset(`icons/${a.slug}-320.webp`) })),
+);
 const stats = [
   [String(apps.length).padStart(2, '0'), ru ? 'продуктов' : 'products'],
   [String(ready).padStart(2, '0'), ru ? 'уже доступны' : 'available now'],
@@ -38,52 +42,34 @@ const stats = [
 ---
 
 <Layout lang={lang} title={tr(lang, 'meta.title')} description={tr(lang, 'meta.description')} jsonld={jsonld} updated={homeUpdated()}>
-  <section class="hero container" aria-labelledby="hero-title" data-spy={ru ? 'Мастерская' : 'Workshop'}>
-    <div class="sec-bar">
-      <span>01 / <b>{ru ? 'Мастерская Ehroz' : 'Ehroz workshop'}</b></span>
-      <span>{apps.length} {ru ? 'изделий' : 'products'} · macOS · Windows · {ru ? 'веб' : 'web'} · <em>{CONTACTS.city[lang]}</em></span>
-    </div>
-    <div class="hero-grid bleed">
-      <div class="hero-main">
-        <h1 class="hero-title" id="hero-title" data-reveal>
-          <span class="hero-name">{tr(lang, 'hero.name')}</span>
-          {ru ? 'Небольшие инструменты.' : 'Small tools.'}<br />
-          {ru ? 'Одна ' : 'One '}<span class="hl">{ru ? 'мастерская' : 'workshop'}</span>.
-        </h1>
-        <p class="hero-lead" data-reveal>
-          {ru
-            ? 'Я Эхроз (Ehroz), дизайнер и разработчик из Астаны. Конвертеры, работа с картинками, видео и речью, утилиты для Mac и расширения для браузера. Делаю их сам, пользуюсь каждый день — и каталог постоянно пополняется.'
-            : 'I’m Ehroz (Эхроз), a designer and developer from Astana. Converters, tools for images, video and speech, Mac utilities and browser extensions. I make them myself, use them every day — and the catalogue keeps growing.'}
-        </p>
-        <div class="hero-cta" data-reveal>
-          <a class="btn btn-primary" href="#apps"><Icon name="arrow" />{tr(lang, 'hero.cta')}</a>
-          <a class="btn" href={`https://t.me/${CONTACTS.telegram}`} target="_blank" rel="noopener"><Icon name="telegram" />{ru ? 'Написать в Telegram' : 'Message on Telegram'}</a>
-          <a class="btn" href={`https://github.com/${CONTACTS.github}`} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+  <section class="hero" aria-labelledby="hero-title" data-spy={ru ? 'Мастерская' : 'Workshop'}>
+    <div class="hero-stage" data-hero-stage>
+      <div class="hero-galaxy" aria-hidden="true" data-hero-galaxy data-apps={heroApps}></div>
+      <p class="hero-label" aria-hidden="true" data-hero-label></p>
+      <div class="hero-inner">
+        <div class="hero-copy" data-hero-keep>
+          <div class="hero-scrim" aria-hidden="true" data-hero-scrim></div>
+          <HeroMark />
+          <h1 class="hero-title" id="hero-title" data-reveal>
+            <span class="sr-only">{tr(lang, 'hero.name')}. </span>
+            {ru ? 'Небольшие инструменты.' : 'Small tools.'} {ru ? 'Одна ' : 'One '}<span class="hl">{ru ? 'мастерская' : 'workshop'}</span>.
+          </h1>
+          <p class="hero-lead" data-reveal>
+            {ru
+              ? 'Я Эхроз (Ehroz), дизайнер и разработчик из Астаны. Конвертеры, работа с картинками, видео и речью, утилиты для Mac и расширения для браузера. Делаю их сам, пользуюсь каждый день — и каталог постоянно пополняется.'
+              : 'I’m Ehroz (Эхроз), a designer and developer from Astana. Converters, tools for images, video and speech, Mac utilities and browser extensions. I make them myself, use them every day — and the catalogue keeps growing.'}
+          </p>
+          <div class="hero-cta" data-reveal>
+            <a class="btn btn-primary" href="#apps"><Icon name="arrow" />{tr(lang, 'hero.cta')}</a>
+            <a class="btn" href={`https://t.me/${CONTACTS.telegram}`} target="_blank" rel="noopener"><Icon name="telegram" />{ru ? 'Написать в Telegram' : 'Message on Telegram'}</a>
+          </div>
+          <div class="hero-meta" data-reveal>
+            <a href={`https://github.com/${CONTACTS.github}`} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+            <span>macOS · Windows · {ru ? 'веб' : 'web'}</span>
+            <span>{apps.length} {ru ? 'изделий' : 'products'} · {CONTACTS.city[lang]}</span>
+          </div>
         </div>
-        <p class="hero-note" data-reveal>macOS · Windows · {ru ? 'веб · расширения браузера' : 'web · browser extensions'}</p>
       </div>
-      <nav class="hero-index" aria-label={ru ? 'Каталог приложений' : 'App index'}>
-        <ol data-reveal-group="wave">
-          {
-            apps.map((a, i) => (
-              <li data-reveal data-tint style={`--tint-d:${a.tint.dark};--tint-l:${a.tint.light}`}>
-                <a href={path(lang, a.slug)} data-app-link={a.slug}>
-                  <AppIcon slug={a.slug} name={a.name} size={64} decorative eager vt />
-                  <span class="hi-name">{a.name}</span>
-                  <span class="hi-plat">{a.platforms.map((p) => pick(lang, PLATFORM[p])).join(' · ')}</span>
-                </a>
-              </li>
-            ))
-          }
-          <li class="hi-more" data-reveal>
-            <a href={`https://t.me/${CONTACTS.telegram}`} target="_blank" rel="noopener">
-              <span class="hi-plus" aria-hidden="true">+</span>
-              <span class="hi-name">{ru ? 'Новые изделия' : 'More on the way'}</span>
-              <span class="hi-plat">{ru ? 'Следите в Telegram' : 'Follow on Telegram'}</span>
-            </a>
-          </li>
-        </ol>
-      </nav>
     </div>
   </section>
 
@@ -148,121 +134,125 @@ const stats = [
 </Layout>
 
 <style>
+  /* ── Первый экран — вёрстка как у getartcraft.com ── */
   .hero {
-    padding-top: calc(var(--menubar) + 24px);
+    position: relative;
   }
-  .hero .sec-bar b { color: var(--text-2, var(--text)); font-weight: 500; }
-  .hero .sec-bar em { font-style: normal; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .hero-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--menubar));
+    margin-top: var(--menubar);
   }
-  /* следующий раздел начинается сразу под первым экраном — общая линия */
-  .hero + section { margin-top: 0; }
-  .hero-main {
-    display: grid;
-    align-content: center;
-    padding: clamp(36px, 7vw, 96px) var(--rail-pad) clamp(32px, 5vw, 80px);
-    min-width: 0;
+  /* спираль во всю ширину окна */
+  .hero-galaxy {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
   }
-  @media (min-width: 1000px) {
-    .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .hero-main { padding-right: 48px; }
-  }
-  .hero-title {
-    margin: 0 0 28px;
-    font-family: var(--font-sans);
-    font-size: clamp(2.1rem, 0.4rem + 2.6vw, 3.9rem);
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-  }
-  .hero-name {
-    display: block;
-    margin-bottom: 18px;
-    color: var(--muted);
-    font: 500 13px/1.2 var(--font-mono);
-    letter-spacing: 0.08em;
+  .hero-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    margin: 0;
+    padding: 4px 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 700 11px/1.2 var(--font-mono);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 144px 24px;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .hero-inner { padding: 40px; }
+  }
+  .hero-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 672px;
+    text-align: center;
+  }
+  .hero-copy a,
+  .hero-copy button { pointer-events: auto; }
+  /* подложка цвета фона: иконки и линии уходят под текст */
+  .hero-scrim {
+    position: absolute;
+    inset: -88px -128px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent);
+    pointer-events: none;
+  }
+  :global(html.rv) .hero-scrim { opacity: 0; }
+  .hero-title {
+    position: relative;
+    margin: 32px 0 0;
+    font-family: var(--font-sans);
+    font-size: clamp(28px, 1.2rem + 1.4vw, 36px);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   .hero-lead {
-    max-width: 640px;
-    margin: 0 0 36px;
-    color: var(--muted);
-    font-size: clamp(16px, 0.5vw + 12px, 19px);
-    line-height: 1.6;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 8px; }
-  @media (min-width: 1600px) {
-    .hero-cta .btn { height: 52px; padding: 0 26px; }
-  }
-  .hero-note {
-    margin: 14px 0 0;
-    color: var(--faint);
-    font: 500 11px/1.4 var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .hero-index { border-top: 1px solid var(--line); }
-  @media (min-width: 1000px) {
-    .hero-index { border-top: 0; border-left: 1px solid var(--line); }
-  }
-  .hero-index ol {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  @media (min-width: 560px) and (max-width: 999px) {
-    .hero-index ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .hero-index li:nth-child(4n) { border-right: 0; }
-  }
-  .hero-index li { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
-  @media (max-width: 559px), (min-width: 1000px) {
-    .hero-index li:nth-child(3n) { border-right: 0; }
-  }
-  @media (min-width: 1000px) {
-    .hero-index li:nth-last-child(-n + 3) { border-bottom: 0; }
-  }
-  .hero-index a {
     position: relative;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 2px;
-    height: 100%;
-    padding: 22px 8px 18px;
-    text-align: center;
-    transition: background var(--fast) var(--ease);
+    max-width: 480px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.625;
+    text-wrap: pretty;
   }
-  .hero-index a:hover { background: var(--hover); }
-  .hero-index :global(img) {
-    width: 64px;
-    height: 64px;
-    margin: -6px 0 2px;
-    transition: transform var(--mid) var(--ease);
+  .hero-cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
   }
-  .hero-index a:hover :global(img) { transform: translateY(-4px); }
-  .hi-plus {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    margin: 0 0 8px;
-    border: 1px dashed var(--line-strong);
+  .hero-cta .btn { height: 48px; padding: 0 24px; }
+  .hero-meta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-top: 28px;
     color: var(--faint);
-    font: 300 28px/1 var(--font-mono);
-  }
-  .hi-name { font-weight: 650; font-size: 14.5px; }
-  .hi-plat {
-    color: var(--faint);
-    font: 500 9.5px/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
+    font: 500 11px/1.5 var(--font-mono);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
   }
+  .hero-meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--fast) var(--ease);
+  }
+  .hero-meta a:hover { color: var(--text); }
+  .hero-meta :global(svg) { width: 14px; height: 14px; }
+  .hero + section { margin-top: 0; }
 
   section + section {
     margin-top: 96px;
