@@ -1,0 +1,108 @@
+---
+// Надпись EHROZ.PRO для первого экрана — тот же логотип, что в строке меню (Logo.astro),
+// но разрезанный на части, чтобы собрать его по очереди (src/scripts/hero.ts):
+// сначала в центре появляется Z, потом вокруг неё вырастают O, R, EH, последней выезжает плашка .PRO.
+// Ширина каждой части задана в em от высоты (224 единицы сетки = 1em), поэтому слово остаётся по центру,
+// пока части «раздвигаются». Без JS и при «уменьшить движение» надпись видна сразу целиком.
+const H = 224;
+const id = `hm-pro-${Math.random().toString(36).slice(2, 8)}`;
+// [ключ, x начала, ширина глифа, отступ после, порядок появления]
+const units = [
+  { k: 'eh', x: 0, w: 436, gap: 36, order: 3 },
+  { k: 'r', x: 472, w: 208, gap: 28, order: 2 },
+  { k: 'o', x: 708, w: 208, gap: 26, order: 1 },
+  { k: 'z', x: 942, w: 228, gap: 32, order: 0 },
+  { k: 'pro', x: 1202, w: 454, gap: 0, order: 4 },
+];
+// задержки, с: Z — сразу, остальные — через равный шаг
+const delay = (o: number) => (o === 0 ? 0.1 : 0.42 + (o - 1) * 0.15);
+const em = (n: number) => `${(n / H).toFixed(4)}em`;
+---
+
+<div class="hm" role="img" aria-label="EHROZ.PRO" data-hero-mark>
+  {
+    units.map((u) => (
+      <span class:list={['hm-u', `hm-${u.k}`]} style={`--w:${em(u.w + u.gap)};--d:${delay(u.order)}s`}>
+        <svg viewBox={`${u.x} 0 ${u.w} ${H}`} style={`width:${em(u.w)};margin-right:${em(u.gap)}`} aria-hidden="true" focusable="false">
+          {u.k === 'eh' && (
+            <path fill="currentColor" fill-rule="evenodd" d="M0 0H292V85H372V0H436V224H372V139H292V224H228V54H64V85H160V139H64V170H192V224H0Z" />
+          )}
+          {u.k === 'r' && (
+            <g fill="currentColor" transform="translate(472 0)">
+              <path fill-rule="evenodd" d="M0 0H64V224H0Z" />
+              <path fill-rule="evenodd" d="M0 0H208V108A64 64 0 0 1 144 172H0Z M64 54H144V92A26 26 0 0 1 118 118H64Z" />
+              <path fill-rule="evenodd" d="M95 118H155L208 224H148Z" />
+            </g>
+          )}
+          {u.k === 'o' && (
+            <path fill="currentColor" fill-rule="evenodd" transform="translate(708 0)" d="M64 0H208V160A64 64 0 0 1 144 224H64A64 64 0 0 1 0 160V64A64 64 0 0 1 64 0Z M90 54H144V144A26 26 0 0 1 118 170H90A26 26 0 0 1 64 144V80A26 26 0 0 1 90 54Z" />
+          )}
+          {u.k === 'z' && (
+            <path fill="currentColor" fill-rule="evenodd" transform="translate(942 0)" d="M0 0H228V54L170 170H228V224H0V170L58 54H0Z M118 54H168L110 170H60Z" />
+          )}
+          {u.k === 'pro' && (
+            <>
+              <defs>
+                <mask id={id} maskUnits="userSpaceOnUse" x="1202" y="0" width="454" height="224">
+                  <rect x="1202" y="64" width="454" height="160" rx="20" fill="#fff" />
+                  <g fill="#000"><g transform="translate(1234 88) scale(0.5)"><path fill-rule="evenodd" d="M0 170H64V224H0Z"/><path fill-rule="evenodd" transform="translate(92 0)" d="M0 0H64V224H0Z"/><path fill-rule="evenodd" transform="translate(92 0)" d="M0 0H208V108A64 64 0 0 1 144 172H0Z M64 54H144V92A26 26 0 0 1 118 118H64Z"/><path fill-rule="evenodd" transform="translate(336 0)" d="M0 0H64V224H0Z"/><path fill-rule="evenodd" transform="translate(336 0)" d="M0 0H208V108A64 64 0 0 1 144 172H0Z M64 54H144V92A26 26 0 0 1 118 118H64Z"/><path fill-rule="evenodd" transform="translate(336 0)" d="M95 118H155L208 224H148Z"/><path fill-rule="evenodd" transform="translate(572 0)" d="M64 0H208V160A64 64 0 0 1 144 224H64A64 64 0 0 1 0 160V64A64 64 0 0 1 64 0Z M90 54H144V144A26 26 0 0 1 118 170H90A26 26 0 0 1 64 144V80A26 26 0 0 1 90 54Z"/></g></g>
+                </mask>
+              </defs>
+              <rect x="1202" y="64" width="454" height="160" rx="20" fill="var(--accent)" mask={`url(#${id})`} />
+            </>
+          )}
+        </svg>
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .hm {
+    display: flex;
+    justify-content: center;
+    height: 1em;
+    /* слово ≈ 7,4em: занимает ~86 % ширины блока, но не больше 124 px в высоту */
+    font-size: clamp(34px, 11.6cqi, 124px);
+    color: var(--text);
+    line-height: 1;
+  }
+  .hm-u {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    width: var(--w);
+    height: 1em;
+  }
+  .hm-u svg {
+    display: block;
+    flex: none;
+    height: 1em;
+    overflow: visible;
+  }
+
+  /* До старта (класс html.rv ставится, только если анимации включены) */
+  :global(html.rv) .hm:not(.go) .hm-u:not(.hm-z) {
+    width: 0;
+  }
+  :global(html.rv) .hm:not(.go) .hm-u svg {
+    opacity: 0;
+    transform: translateY(0.16em) rotate(-9deg) scale(0.55);
+  }
+  :global(html.rv) .hm:not(.go) .hm-z svg {
+    transform: scale(0.7);
+  }
+  .hm.go .hm-u {
+    transition: width 560ms cubic-bezier(0.65, 0, 0.35, 1) var(--d);
+  }
+  .hm.go .hm-u svg {
+    transform-origin: 50% 70%;
+    transition:
+      opacity 380ms ease var(--d),
+      transform 680ms cubic-bezier(0.34, 1.45, 0.5, 1) var(--d);
+  }
+  .hm.go.instant .hm-u,
+  .hm.go.instant .hm-u svg {
+    transition: none;
+  }
+</style>

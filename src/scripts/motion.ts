@@ -113,11 +113,13 @@ function initReveal() {
     const bar = hero.querySelector<HTMLElement>(':scope > .sec-bar');
     if (bar) draw(bar);
     let i = 0;
+    // на главной текст ждёт, пока соберётся надпись (hero.ts ставит data-intro-delay)
+    const base = parseFloat(hero.dataset.introDelay ?? '') || 0.15;
     hero.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
       const group = el.parentElement?.closest<HTMLElement>('[data-reveal-group]');
       // сетка в первом экране — волной, после текста
-      if (group && hero.contains(group) && group.dataset.revealGroup === 'wave') show(el, 0.24 + waveDelay(el, group));
-      else show(el, 0.15 + 0.08 * i++);
+      if (group && hero.contains(group) && group.dataset.revealGroup === 'wave') show(el, base + 0.09 + waveDelay(el, group));
+      else show(el, base + 0.08 * i++);
     });
   }
 
