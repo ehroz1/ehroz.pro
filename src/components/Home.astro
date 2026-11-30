@@ -42,32 +42,33 @@ const stats = [
 ---
 
 <Layout lang={lang} title={tr(lang, 'meta.title')} description={tr(lang, 'meta.description')} jsonld={jsonld} updated={homeUpdated()}>
-  <section class="hero container" aria-labelledby="hero-title" data-spy={ru ? 'Мастерская' : 'Workshop'}>
-    <div class="sec-bar">
-      <span>01 / <b>{ru ? 'Мастерская Ehroz' : 'Ehroz workshop'}</b></span>
-      <span>{apps.length} {ru ? 'изделий' : 'products'} · macOS · Windows · {ru ? 'веб' : 'web'} · <em>{CONTACTS.city[lang]}</em></span>
-    </div>
-    <div class="hero-stage bleed" data-hero-stage>
-      <canvas class="hero-canvas" aria-hidden="true" data-hero-canvas data-apps={heroApps}></canvas>
-      <p class="hero-tip" aria-hidden="true" data-hero-tip></p>
-      <div class="hero-main">
-        <HeroMark />
-        <h1 class="hero-title" id="hero-title" data-reveal>
-          <span class="sr-only">{tr(lang, 'hero.name')}. </span>
-          {ru ? 'Небольшие инструменты. ' : 'Small tools. '}<br class="br-md" />
-          {ru ? 'Одна ' : 'One '}<span class="hl">{ru ? 'мастерская' : 'workshop'}</span>.
-        </h1>
-        <p class="hero-lead" data-reveal>
-          {ru
-            ? 'Я Эхроз (Ehroz), дизайнер и разработчик из Астаны. Конвертеры, работа с картинками, видео и речью, утилиты для Mac и расширения для браузера. Делаю их сам, пользуюсь каждый день — и каталог постоянно пополняется.'
-            : 'I’m Ehroz (Эхроз), a designer and developer from Astana. Converters, tools for images, video and speech, Mac utilities and browser extensions. I make them myself, use them every day — and the catalogue keeps growing.'}
-        </p>
-        <div class="hero-cta" data-reveal>
-          <a class="btn btn-primary" href="#apps"><Icon name="arrow" />{tr(lang, 'hero.cta')}</a>
-          <a class="btn" href={`https://t.me/${CONTACTS.telegram}`} target="_blank" rel="noopener"><Icon name="telegram" />{ru ? 'Написать в Telegram' : 'Message on Telegram'}</a>
-          <a class="btn" href={`https://github.com/${CONTACTS.github}`} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+  <section class="hero" aria-labelledby="hero-title" data-spy={ru ? 'Мастерская' : 'Workshop'}>
+    <div class="hero-stage" data-hero-stage>
+      <div class="hero-galaxy" aria-hidden="true" data-hero-galaxy data-apps={heroApps}></div>
+      <p class="hero-label" aria-hidden="true" data-hero-label></p>
+      <div class="hero-inner">
+        <div class="hero-copy" data-hero-keep>
+          <div class="hero-scrim" aria-hidden="true" data-hero-scrim></div>
+          <HeroMark />
+          <h1 class="hero-title" id="hero-title" data-reveal>
+            <span class="sr-only">{tr(lang, 'hero.name')}. </span>
+            {ru ? 'Небольшие инструменты.' : 'Small tools.'} {ru ? 'Одна ' : 'One '}<span class="hl">{ru ? 'мастерская' : 'workshop'}</span>.
+          </h1>
+          <p class="hero-lead" data-reveal>
+            {ru
+              ? 'Я Эхроз (Ehroz), дизайнер и разработчик из Астаны. Конвертеры, работа с картинками, видео и речью, утилиты для Mac и расширения для браузера. Делаю их сам, пользуюсь каждый день — и каталог постоянно пополняется.'
+              : 'I’m Ehroz (Эхроз), a designer and developer from Astana. Converters, tools for images, video and speech, Mac utilities and browser extensions. I make them myself, use them every day — and the catalogue keeps growing.'}
+          </p>
+          <div class="hero-cta" data-reveal>
+            <a class="btn btn-primary" href="#apps"><Icon name="arrow" />{tr(lang, 'hero.cta')}</a>
+            <a class="btn" href={`https://t.me/${CONTACTS.telegram}`} target="_blank" rel="noopener"><Icon name="telegram" />{ru ? 'Написать в Telegram' : 'Message on Telegram'}</a>
+          </div>
+          <div class="hero-meta" data-reveal>
+            <a href={`https://github.com/${CONTACTS.github}`} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+            <span>macOS · Windows · {ru ? 'веб' : 'web'}</span>
+            <span>{apps.length} {ru ? 'изделий' : 'products'} · {CONTACTS.city[lang]}</span>
+          </div>
         </div>
-        <p class="hero-note" data-reveal>macOS · Windows · {ru ? 'веб · расширения браузера' : 'web · browser extensions'}</p>
       </div>
     </div>
   </section>
@@ -133,101 +134,125 @@ const stats = [
 </Layout>
 
 <style>
+  /* ── Первый экран — вёрстка как у getartcraft.com ── */
   .hero {
-    padding-top: calc(var(--menubar) + 24px);
+    position: relative;
   }
-  .hero .sec-bar b { color: var(--text-2, var(--text)); font-weight: 500; }
-  .hero .sec-bar em { font-style: normal; }
-  /* Сцена первого экрана: туннель из колец во всю ширину между рельсами, текст по центру */
   .hero-stage {
     position: relative;
-    display: grid;
-    min-height: max(560px, calc(100svh - var(--menubar) - 24px - 44px));
-    overflow: hidden;
-    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--menubar));
+    margin-top: var(--menubar);
   }
-  .hero-stage.hero-pick { cursor: pointer; }
-  .hero-canvas {
+  /* спираль во всю ширину окна */
+  .hero-galaxy {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+    overflow: hidden;
   }
-  /* следующий раздел начинается сразу под первым экраном — общая линия */
-  .hero + section { margin-top: 0; }
-  .hero-main {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    width: min(100%, 980px);
-    margin-inline: auto;
-    padding: clamp(40px, 7vw, 96px) var(--gutter) clamp(40px, 6vw, 88px);
-    text-align: center;
-    container-type: inline-size;
-    min-width: 0;
-  }
-  /* мягкая подложка цвета фона: кольца уходят под текст и не мешают читать */
-  .hero-main::before {
-    content: '';
+  .hero-label {
     position: absolute;
-    inset: 8% -6%;
-    z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 88%, transparent) 55%, transparent);
-    pointer-events: none;
-  }
-  .hero-main :global(.hm) { margin-bottom: clamp(26px, 4vw, 44px); }
-  .hero-title {
-    margin: 0 0 20px;
-    font-family: var(--font-sans);
-    font-size: clamp(1.7rem, 0.9rem + 2.2vw, 3.1rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-  .br-md { display: none; }
-  @media (min-width: 700px) { .br-md { display: inline; } }
-  .hero-lead {
-    max-width: 600px;
-    margin: 0 0 32px;
-    color: var(--muted);
-    font-size: clamp(15.5px, 0.4vw + 12.5px, 18px);
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  @media (min-width: 1600px) {
-    .hero-cta .btn { height: 52px; padding: 0 26px; }
-  }
-  .hero-note {
-    margin: 16px 0 0;
-    color: var(--faint);
-    font: 500 11px/1.4 var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  /* Подпись иконки под указателем — как HUD у ArtCraft: инверсная плашка моноширинным */
-  .hero-tip {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
     margin: 0;
     padding: 4px 8px;
     background: var(--text);
     color: var(--bg);
-    font: 600 11px/1.2 var(--font-mono);
-    letter-spacing: 0.08em;
+    font: 700 11px/1.2 var(--font-mono);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    transition: opacity var(--fast) var(--ease);
   }
-  .hero-tip:global(.on) { opacity: 1; }
+  .hero-inner {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 144px 24px;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .hero-inner { padding: 40px; }
+  }
+  .hero-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 672px;
+    text-align: center;
+  }
+  .hero-copy a,
+  .hero-copy button { pointer-events: auto; }
+  /* подложка цвета фона: иконки и линии уходят под текст */
+  .hero-scrim {
+    position: absolute;
+    inset: -88px -128px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent);
+    pointer-events: none;
+  }
+  :global(html.rv) .hero-scrim { opacity: 0; }
+  .hero-title {
+    position: relative;
+    margin: 32px 0 0;
+    font-family: var(--font-sans);
+    font-size: clamp(28px, 1.2rem + 1.4vw, 36px);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .hero-lead {
+    position: relative;
+    max-width: 480px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.625;
+    text-wrap: pretty;
+  }
+  .hero-cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .hero-cta .btn { height: 48px; padding: 0 24px; }
+  .hero-meta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-top: 28px;
+    color: var(--faint);
+    font: 500 11px/1.5 var(--font-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hero-meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--fast) var(--ease);
+  }
+  .hero-meta a:hover { color: var(--text); }
+  .hero-meta :global(svg) { width: 14px; height: 14px; }
+  .hero + section { margin-top: 0; }
 
   section + section {
     margin-top: 96px;
