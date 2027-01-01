@@ -177,6 +177,7 @@ export const PLATFORM: Record<Platform, L> = {
 export const STATUS: Record<Status, L> = {
   ready: { ru: 'Готово', en: 'Available' },
   beta: { ru: 'Скоро релиз', en: 'Coming soon' },
+  demo: { ru: 'Демо', en: 'Demo' },
   dev: { ru: 'В разработке', en: 'In development' },
 };
 

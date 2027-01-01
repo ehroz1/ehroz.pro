@@ -11,7 +11,7 @@ import type { InstallKind } from './install';
 export type Lang = 'ru' | 'en';
 export type L = { ru: string; en: string };
 export type Platform = 'macos' | 'windows' | 'web' | 'extension';
-export type Status = 'ready' | 'beta' | 'dev';
+export type Status = 'ready' | 'beta' | 'demo' | 'dev';
 
 export interface Feature {
   title: L;
@@ -519,6 +519,60 @@ export const apps: App[] = [
       { q: t('Есть ли RSS?', 'Is there an RSS feed?'), a: t('Да: atlas.ehroz.pro/rss.xml — новые сайты приходят в вашу читалку.', 'Yes: atlas.ehroz.pro/rss.xml — new sites arrive in your reader.') },
     ],
     requirements: [t('Любой современный браузер на компьютере или телефоне', 'Any modern browser on desktop or mobile')],
+  },
+  {
+    slug: 'fonts',
+    name: 'Fonts',
+    short: t('Каталог бесплатных шрифтов, отобранных вручную', 'A hand-picked catalogue of free fonts'),
+    tagline: t('Шрифты, отобранные вручную: смотрите, сравнивайте, забирайте.', 'Fonts picked by hand: look, compare, download.'),
+    about: t(
+      'Fonts — каталог бесплатных шрифтов с кириллицей и без. Одну букву можно сравнить сразу во всех шрифтах, найти нужный по языку, виду и назначению, посмотреть его на постерах и скачать. Есть и эксперимент: шрифт, который меняется от вашего голоса. Сейчас это демо: каталог ещё пополняется.',
+      'Fonts is a catalogue of free fonts, with and without Cyrillic. Compare one letter across every font, filter by language, style and purpose, see fonts at work on posters and download them. There is also an experiment: a font shaped by your voice. This is a demo for now, and the catalogue is still growing.',
+    ),
+    audience: t('Дизайнерам и всем, кому нужен хороший бесплатный шрифт, особенно с кириллицей.', 'Designers and anyone who needs a good free font, especially one with Cyrillic.'),
+    platforms: ['web'],
+    status: 'demo',
+    updated: '2027-01-01',
+    accent: '#E3170A',
+    onAccent: '#ffffff',
+    glow: ['#e3170a', '#111111', '#f7b32b'],
+    tint: { dark: '#FF6A5E', light: '#C01308' },
+    kind: t('Каталог шрифтов', 'Font catalogue'),
+    links: [{ kind: 'open', href: 'https://fonts.ehroz.pro/', label: t('Открыть демо', 'Open the demo') }],
+    features: [
+      {
+        scene: 'fonts-home',
+        title: t('Буква под микроскопом', 'A letter under the microscope'),
+        text: t('На главной видно, как устроены буквы: узлы, контур, заливка и линии шрифта. Ниже выберите любую букву, цифру или знак и сравните их во всех шрифтах сразу.', 'The home page shows how letters are built: nodes, outline, fill and metric lines. Below, pick any letter, digit or sign and compare it across all fonts at once.'),
+      },
+      {
+        scene: 'fonts-search',
+        title: t('Поиск и фильтры', 'Search and filters'),
+        text: t('Фильтры по языку, виду, ширине и назначению, отдельно — кириллица и вариативные шрифты. Введите свой текст, и список покажет его каждым шрифтом.', 'Filter by language, style, width and purpose, or show only Cyrillic or variable fonts. Type your own text and the list sets it in every font.'),
+      },
+      {
+        scene: 'fonts-posters',
+        title: t('Шрифты в деле', 'Fonts at work'),
+        text: t('Постеры показывают, как шрифт смотрится в настоящей вёрстке. Понравился — сразу видно, каким шрифтом он набран.', 'Posters show how a font looks in a real layout. If you like one, the font it uses is named right there.'),
+      },
+      {
+        scene: 'fonts-voice',
+        title: t('Шрифт из голоса', 'A font from your voice'),
+        text: t('Напечатайте слово и говорите в микрофон: громкость, темп и высота голоса меняют буквы.', 'Type a word and speak into the microphone: volume, pace and pitch change the letters.'),
+      },
+    ],
+    steps: [
+      t('Откройте fonts.ehroz.pro — ничего ставить не нужно.', 'Open fonts.ehroz.pro — nothing to install.'),
+      t('Сравните букву во всех шрифтах или отфильтруйте каталог под задачу.', 'Compare a letter across fonts or filter the catalogue for your task.'),
+      t('Откройте страницу шрифта, проверьте лицензию и скачайте файл.', 'Open the font page, check the licence and download the file.'),
+    ],
+    faq: [
+      { q: t('Почему демо?', 'Why a demo?'), a: t('Сайт уже работает, но каталог ещё пополняется, а разделы могут меняться.', 'The site already works, but the catalogue is still growing and sections may change.') },
+      { q: t('Можно использовать шрифты в коммерческих проектах?', 'Can I use the fonts commercially?'), a: t('Зависит от лицензии: у каждого шрифта она своя и указана на его странице. Проверьте её перед использованием.', 'It depends on the licence: each font has its own, stated on its page. Check it before use.') },
+      { q: t('Можно предложить шрифт?', 'Can I suggest a font?'), a: t('Да, через раздел «Предложить шрифт» на fonts.ehroz.pro. Заявка публичная и отправляется через GitHub, поэтому нужен аккаунт.', 'Yes, in the “Предложить шрифт” (Suggest a font) section of fonts.ehroz.pro. Requests are public and go through GitHub, so you need an account.') },
+      { q: t('На каком языке сайт?', 'What language is the site in?'), a: t('Пока на русском.', 'Russian only for now.') },
+    ],
+    requirements: [t('Любой современный браузер на компьютере или телефоне', 'Any modern browser on desktop or mobile'), t('Для шрифта из голоса — микрофон', 'A microphone for the voice font')],
   },
   {
     slug: 'padbridge',

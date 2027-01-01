@@ -479,11 +479,13 @@ a:hover .go,
 .stag.ready .sq {
   background: currentColor;
 }
-.stag.beta {
+.stag.beta,
+.stag.demo {
   color: var(--warn);
   border-color: color-mix(in srgb, var(--warn) 55%, transparent);
 }
-.stag.beta .sq {
+.stag.beta .sq,
+.stag.demo .sq {
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 .stag.dev {
