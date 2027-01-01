@@ -394,6 +394,57 @@ Yes: atlas.ehroz.pro/rss.xml — new sites arrive in your reader.
 
 - Open Atlas: https://atlas.ehroz.pro/
 
+## Fonts — A hand-picked catalogue of free fonts
+
+URL: https://ehroz1.github.io/ehroz.pro/en/fonts/
+Platforms: Web · Status: Demo · Updated: 2027-01-01
+
+Fonts picked by hand: look, compare, download.
+
+Fonts is a catalogue of free fonts, with and without Cyrillic. Compare one letter across every font, filter by language, style and purpose, see fonts at work on posters and download them. There is also an experiment: a font shaped by your voice. This is a demo for now, and the catalogue is still growing.
+
+### Who it’s for
+
+Designers and anyone who needs a good free font, especially one with Cyrillic.
+
+### What it does
+
+- **A letter under the microscope.** The home page shows how letters are built: nodes, outline, fill and metric lines. Below, pick any letter, digit or sign and compare it across all fonts at once.
+- **Search and filters.** Filter by language, style, width and purpose, or show only Cyrillic or variable fonts. Type your own text and the list sets it in every font.
+- **Fonts at work.** Posters show how a font looks in a real layout. If you like one, the font it uses is named right there.
+- **A font from your voice.** Type a word and speak into the microphone: volume, pace and pitch change the letters.
+
+### How it works
+
+1. Open fonts.ehroz.pro — nothing to install.
+2. Compare a letter across fonts or filter the catalogue for your task.
+3. Open the font page, check the licence and download the file.
+
+### FAQ
+
+**Why a demo?**
+
+The site already works, but the catalogue is still growing and sections may change.
+
+**Can I use the fonts commercially?**
+
+It depends on the licence: each font has its own, stated on its page. Check it before use.
+
+**Can I suggest a font?**
+
+Yes, in the “Предложить шрифт” (Suggest a font) section of fonts.ehroz.pro. Requests are public and go through GitHub, so you need an account.
+
+**What language is the site in?**
+
+Russian only for now.
+
+### Requirements
+
+- Any modern browser on desktop or mobile
+- A microphone for the voice font
+
+- Open the demo: https://fonts.ehroz.pro/
+
 ## PadBridge — A gamepad in any game on Mac
 
 URL: https://ehroz1.github.io/ehroz.pro/en/padbridge/
@@ -1093,6 +1144,57 @@ Atlas — каталог из больше чем ста сайтов и инс�
 - Любой современный браузер на компьютере или телефоне
 
 - Открыть Atlas: https://atlas.ehroz.pro/
+
+## Fonts — Каталог бесплатных шрифтов, отобранных вручную
+
+URL: https://ehroz1.github.io/ehroz.pro/fonts/
+Платформы: Веб · Статус: Демо · Обновлено: 2027-01-01
+
+Шрифты, отобранные вручную: смотрите, сравнивайте, забирайте.
+
+Fonts — каталог бесплатных шрифтов с кириллицей и без. Одну букву можно сравнить сразу во всех шрифтах, найти нужный по языку, виду и назначению, посмотреть его на постерах и скачать. Есть и эксперимент: шрифт, который меняется от вашего голоса. Сейчас это демо: каталог ещё пополняется.
+
+### Для кого
+
+Дизайнерам и всем, кому нужен хороший бесплатный шрифт, особенно с кириллицей.
+
+### Что умеет
+
+- **Буква под микроскопом.** На главной видно, как устроены буквы: узлы, контур, заливка и линии шрифта. Ниже выберите любую букву, цифру или знак и сравните их во всех шрифтах сразу.
+- **Поиск и фильтры.** Фильтры по языку, виду, ширине и назначению, отдельно — кириллица и вариативные шрифты. Введите свой текст, и список покажет его каждым шрифтом.
+- **Шрифты в деле.** Постеры показывают, как шрифт смотрится в настоящей вёрстке. Понравился — сразу видно, каким шрифтом он набран.
+- **Шрифт из голоса.** Напечатайте слово и говорите в микрофон: громкость, темп и высота голоса меняют буквы.
+
+### Как это работает
+
+1. Откройте fonts.ehroz.pro — ничего ставить не нужно.
+2. Сравните букву во всех шрифтах или отфильтруйте каталог под задачу.
+3. Откройте страницу шрифта, проверьте лицензию и скачайте файл.
+
+### Вопросы
+
+**Почему демо?**
+
+Сайт уже работает, но каталог ещё пополняется, а разделы могут меняться.
+
+**Можно использовать шрифты в коммерческих проектах?**
+
+Зависит от лицензии: у каждого шрифта она своя и указана на его странице. Проверьте её перед использованием.
+
+**Можно предложить шрифт?**
+
+Да, через раздел «Предложить шрифт» на fonts.ehroz.pro. Заявка публичная и отправляется через GitHub, поэтому нужен аккаунт.
+
+**На каком языке сайт?**
+
+Пока на русском.
+
+### Требования
+
+- Любой современный браузер на компьютере или телефоне
+- Для шрифта из голоса — микрофон
+
+- Открыть демо: https://fonts.ehroz.pro/
 
 ## PadBridge — Геймпад в любой игре на Mac
 
