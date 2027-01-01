@@ -74,7 +74,7 @@
 Автоматически:
 
 - **IndexNow** (`.github/workflows/indexnow.yml`) — после каждого продакшн-деплоя на Vercel сообщает Яндексу
-  и Bing об изменённых страницах (по `lastmod` за 3 дня). Вручную: Actions → IndexNow → Run workflow.
+  и Bing об изменённых страницах (по `lastmod` за 3 дня). Запускается при пуше в `main` и ждёт статус «Vercel» на коммите. Вручную: Actions → IndexNow → Run workflow.
   Ключ — файл `public/5a72b9009b4053c1a7ca861d41a86cac.txt`, не удаляйте его.
 - **SEO monitor** (`.github/workflows/seo-monitor.yml`) — каждый понедельник проверяет живой сайт:
   robots.txt, sitemap, статус 200, noindex, canonical, редиректы и что страниц в sitemap не меньше 20.
