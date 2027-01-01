@@ -9,6 +9,7 @@ const ROOT = 'dist';
 const ORIGIN = 'https://ehroz.pro';
 const base = (process.env.SITE_BASE || '/').replace(/\/$/, '');
 const errors = [];
+const PRIVATE = new Set(['/account/', '/en/account/']); // личные страницы: noindex, без canonical, не в sitemap
 const MAX_DEPTH = 3; // кликов от главной до любой важной страницы
 const mirror = process.env.SITE_URL && process.env.SITE_URL !== ORIGIN;
 const titles = new Map();
@@ -52,6 +53,9 @@ for (const file of pages) {
   if (is404) {
     if (!robots.includes('noindex')) err('404 должна быть noindex');
     if (canonical) err('у 404 не должно быть canonical');
+  } else if (PRIVATE.has(url)) {
+    if (!robots.includes('noindex')) err('личная страница должна быть noindex');
+    if (canonical) err('у личной страницы не должно быть canonical');
   } else if (mirror) {
     if (!robots.includes('noindex')) err('зеркало должно быть noindex');
   } else {

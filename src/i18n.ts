@@ -144,8 +144,8 @@ const S = {
     en: 'Design and code are mine, from the icon to the release. Some projects are open source on GitHub.',
   },
   'about.page.how3': {
-    ru: 'Сайт без cookies и трекеров по умолчанию: статистика включается только с вашего согласия.',
-    en: 'The site has no cookies or trackers by default: analytics only runs with your consent.',
+    ru: 'Статистика включается только с вашего согласия, вход через Google — по желанию.',
+    en: 'Analytics only runs with your consent, and signing in with Google is optional.',
   },
   'contacts.page.title': { ru: 'Контакты — связаться с Ehroz', en: 'Contacts — get in touch with Ehroz' },
   'contacts.page.desc': {

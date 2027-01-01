@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ANALYTICS } from '../analytics.config';
+import { ACCOUNT } from '../account.config';
 
 const GA = ANALYTICS.ga4
   ? {
@@ -29,14 +30,21 @@ const YM = ANALYTICS.metrika
   : null;
 // Панель комментариев Vercel на превью-деплоях.
 const VERCEL = { script: ['https://vercel.live'], connect: ['https://vercel.live', 'wss://ws-us3.pusher.com'], img: ['https://vercel.live', 'https://vercel.com'], frame: ['https://vercel.live'] };
-const extra = [GA, YM, VERCEL].filter(Boolean) as (typeof VERCEL)[];
+// Вход: окно и кнопка Google, база Supabase, фото профиля.
+const SIGNIN = {
+  script: ['https://accounts.google.com/gsi/client'],
+  connect: ['https://accounts.google.com/gsi/', ACCOUNT.supabaseUrl],
+  img: ['https://*.googleusercontent.com'],
+  frame: ['https://accounts.google.com/gsi/'],
+};
+const extra = [GA, YM, SIGNIN, VERCEL].filter(Boolean) as (typeof VERCEL)[];
 const all = (k: keyof typeof VERCEL) => extra.flatMap((e) => e[k]);
 
 export function policy(hashes: string[]) {
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.map((h) => `'sha256-${h}'`).join(' ')} ${all('script').join(' ')}`.replace(/\s+/g, ' ').trim(),
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
     `img-src 'self' data: ${all('img').join(' ')}`.trim(),
     "font-src 'self'",
     `connect-src 'self' ${all('connect').join(' ')}`.trim(),

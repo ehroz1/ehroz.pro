@@ -1,0 +1,153 @@
+---
+// Профиль: вход через Google и данные аккаунта. Страница личная, закрыта от индексации и не входит в sitemap.
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../content/apps';
+import { path, asset, CONTACTS, SITE_NAME } from '../i18n';
+import { graph, webpage, breadcrumbs, website, person } from '../lib/schema';
+import Footer from './Footer.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const SLUG = 'account';
+const UPDATED = '2027-01-01';
+const site = Astro.site!;
+const url = new URL(path(lang, SLUG), site).href;
+const title = ru ? 'Профиль и вход через Google · Ehroz' : 'Profile and Google sign-in · Ehroz';
+const h1 = ru ? 'Профиль' : 'Profile';
+const description = ru
+  ? 'Вход на ehroz.pro через аккаунт Google. Один профиль для ehroz.pro и каталога Atlas.'
+  : 'Sign in to ehroz.pro with your Google account. One profile for ehroz.pro and the Atlas directory.';
+const og = `og/${lang}/home.png`;
+const crumbs = [{ name: SITE_NAME, url: path(lang) }, { name: h1, url: path(lang, SLUG) }];
+const jsonld = graph(
+  webpage({ site, lang, url, name: title, description, updated: UPDATED, breadcrumb: true, image: new URL(asset(og), site).href, imageAlt: title }),
+  breadcrumbs(site, url, crumbs),
+  website(site),
+  person(site, lang),
+);
+const del = `mailto:${CONTACTS.email}?subject=${encodeURIComponent(ru ? 'Удалить мой аккаунт ehroz.pro' : 'Delete my ehroz.pro account')}`;
+---
+<Layout lang={lang} title={title} description={description} slug={SLUG} og={og} ogAlt={title} updated={UPDATED} jsonld={jsonld} noindex>
+  <section class="acc container" aria-labelledby="acc-h1" data-account data-state="loading">
+    <div class="sec-bar">
+      <nav class="crumbs" aria-label={ru ? 'Навигационная цепочка' : 'Breadcrumb'}>
+        <ol>
+          <li><a href={path(lang)}>{SITE_NAME}</a></li>
+          <li><span aria-current="page">{h1}</span></li>
+        </ol>
+      </nav>
+    </div>
+    <h1 class="display" id="acc-h1">{h1}</h1>
+
+    <div class="pane" data-pane="out" hidden>
+      <p class="lead">{ru ? 'Войдите через Google. Отдельная регистрация и пароль не нужны.' : 'Sign in with Google. No separate sign-up or password.'}</p>
+      <div class="gbtn" data-google></div>
+      <p class="note" data-wrong-host hidden>
+        {ru ? 'Вход работает только на основном адресе: ' : 'Sign-in only works on the main address: '}<a href={`https://ehroz.pro${path(lang, SLUG).slice(path('ru').length - 1)}`}>ehroz.pro</a>
+      </p>
+    </div>
+
+    {/* ym-hide-content: Метрика не записывает личные данные */}
+    <div class="pane ym-hide-content" data-pane="in" hidden>
+      <div class="who">
+        <img data-f="avatar" width="72" height="72" alt="" referrerpolicy="no-referrer" hidden />
+        <p class="name" data-f="name"></p>
+      </div>
+      <dl>
+        <div><dt>Email</dt><dd data-f="email"></dd></div>
+        <div><dt>{ru ? 'Аккаунт создан' : 'Account created'}</dt><dd data-f="since"></dd></div>
+      </dl>
+      <button class="btn" type="button" data-signout>{ru ? 'Выйти' : 'Sign out'}</button>
+    </div>
+
+    <p class="status" role="status" data-status
+      data-loading={ru ? 'Загрузка…' : 'Loading…'}
+      data-failed={ru ? 'Не получилось связаться с Google. Отключите блокировщик рекламы для этого сайта или попробуйте позже.' : 'Could not reach Google. Turn off your ad blocker for this site or try again later.'}
+      data-denied={ru ? 'Войти не получилось. Попробуйте ещё раз.' : 'Sign-in failed. Please try again.'}
+    >{ru ? 'Загрузка…' : 'Loading…'}</p>
+    <noscript><p class="note">{ru ? 'Для входа нужен JavaScript.' : 'Sign-in needs JavaScript.'}</p></noscript>
+
+    <h2 class="h3">{ru ? 'Что хранится' : 'What is stored'}</h2>
+    <p class="note">
+      {ru ? 'Имя, email и фото из аккаунта Google. Аккаунт общий с каталогом ' : 'Your name, email and photo from Google. The account is shared with the '}<a href="https://atlas.ehroz.pro/" target="_blank" rel="noopener">Atlas</a>{ru ? '. Данные лежат в базе Supabase. Чтобы удалить аккаунт, ' : ' directory. The data is kept in a Supabase database. To delete your account, '}<a href={del}>{ru ? 'напишите мне' : 'email me'}</a>.
+    </p>
+  </section>
+  <Footer lang={lang} />
+</Layout>
+
+<script>
+  import { google, supabase, hasSession, allowedHost, paintLinks } from '../scripts/account';
+
+  const root = document.querySelector<HTMLElement>('[data-account]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const status = $('[data-status]');
+  const say = (k?: 'loading' | 'failed' | 'denied') => { status.textContent = k ? status.dataset[k]! : ''; };
+  const show = (pane: 'in' | 'out') =>
+    root.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== pane; });
+
+  async function signedOut() {
+    show('out');
+    if (!allowedHost()) { say(); $('[data-wrong-host]').hidden = false; return; }
+    say('loading');
+    try {
+      const id = await google((error) => { if (error) say('denied'); else void render(); });
+      const box = $('[data-google]');
+      box.replaceChildren();
+      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = document.documentElement.dataset.theme ?? (dark ? 'dark' : 'light');
+      id.renderButton(box, { type: 'standard', size: 'large', shape: 'rectangular', text: 'signin_with', theme: theme === 'dark' ? 'filled_black' : 'outline' });
+      say();
+    } catch { say('failed'); }
+  }
+
+  async function render() {
+    if (!hasSession()) return signedOut();
+    let user;
+    try { user = (await (await supabase()).auth.getSession()).data.session?.user; } catch { return say('failed'); }
+    paintLinks();
+    if (!user) return signedOut();
+    const m = user.user_metadata ?? {};
+    $('[data-f="name"]').textContent = m.full_name || m.name || user.email || '';
+    $('[data-f="email"]').textContent = user.email ?? '';
+    $('[data-f="since"]').textContent = new Date(user.created_at).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+    const img = $<HTMLImageElement>('[data-f="avatar"]');
+    const src = String(m.avatar_url || m.picture || '');
+    img.hidden = !src.startsWith('https://');
+    if (!img.hidden) img.src = src;
+    img.onerror = () => { img.hidden = true; };
+    say();
+    show('in');
+  }
+
+  $('[data-signout]').addEventListener('click', async () => {
+    await (await supabase()).auth.signOut({ scope: 'local' });
+    paintLinks();
+    void signedOut();
+  });
+  void render();
+</script>
+
+<style>
+  .acc { padding-top: calc(var(--menubar) + 24px); padding-bottom: 64px; }
+  .acc h1 { padding-top: 40px; margin-bottom: 20px; font-size: clamp(40px, 7vw, 72px); line-height: 1; letter-spacing: -0.04em; }
+  .acc h2 { margin: 56px 0 12px; }
+  .pane { display: grid; gap: 24px; justify-items: start; }
+  .pane[hidden] { display: none; }
+  .gbtn { min-height: 44px; color-scheme: light; }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .who img { border: 1px solid var(--line-strong); }
+  .name { font: 700 28px/1.1 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  dl { width: 100%; max-width: 720px; margin: 0; border-top: 1px solid var(--line); }
+  dl div { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  dt { min-width: 160px; color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .status { min-height: 1.5em; margin-top: 16px; color: var(--text-2); max-width: 62ch; }
+  .note { color: var(--text-2); max-width: 62ch; }
+  .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .note a:hover { color: var(--accent); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--muted); }
+  .crumbs a { color: var(--text-2); }
+  .crumbs a:hover, .crumbs a:focus-visible { color: var(--accent); }
+</style>

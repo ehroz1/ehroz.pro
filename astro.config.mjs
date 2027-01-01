@@ -19,11 +19,11 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
-    // В sitemap — только канонические страницы со статусом 200 (404 и служебные исключены).
+    // В sitemap — только канонические страницы со статусом 200 (404, профиль и служебные исключены).
     // Пересобирается при каждой сборке: добавили/удалили приложение — sitemap обновится сам.
     sitemap({
       i18n: { defaultLocale: 'ru', locales: { ru: 'ru', en: 'en' } },
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !/\/(404|account)(\/|$)/.test(page),
       serialize(item) {
         const path = new URL(item.url).pathname.slice(base.replace(/\/$/, '').length);
         const slug = path.replace(/^\/(en\/)?/, '').replace(/\/$/, '');
