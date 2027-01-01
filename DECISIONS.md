@@ -5,8 +5,8 @@
 
 ## Состав витрины
 
-- **На витрине 14 продуктов:** Morfus, Morfu, Pachaq, Sukhan, radius, BLA-БЛА, Picta, Atlas, PadBridge, Pad+, Moss Pocket,
-  Peecube, ANY CAMERA. Таблица — в `projects.md`.
+- **На витрине 15 продуктов:** Morfus, Morfu, Pachaq, Sukhan, radius, BLA-БЛА, Picta, Atlas, Fonts, PadBridge, Pad+, Moss Pocket,
+  Peecube, ANY CAMERA, Snowpuff. Таблица — в `projects.md`.
 - **Не присланы и не добавлены:** Androooo / Androoo, Local Conv. Добавить: новый объект в `src/content/apps.ts`
   + иконка в `assets-src/icons/<slug>.png` + `npm run icons`. Для сцен можно временно указать `scene: 'generic'`.
 
@@ -192,3 +192,9 @@ galaxy* и apps-* в бандле референса). Код — `src/component
 - **Atlas — веб-инструмент** (`atlas.ehroz.pro`, каталог сайтов): оформлен как Picta и BLA-БЛА — кнопка «Открыть Atlas», без загрузки.
   Сцены — настоящие скриншоты сайта (`public/shots/atlas-*.webp`), иконка — глобус с favicon сайта (`assets-src/icons/atlas.svg`).
   Число сайтов в тексте не указано точно («больше ста»), чтобы не устаревало. Исходного репозитория у Atlas нет — GitHub-ссылки нет. **Проверить текст.**
+
+## Fonts (2027-01-01)
+
+- **Fonts — веб-инструмент** (`fonts.ehroz.pro`, каталог шрифтов), пока демо: добавлен статус `demo` («Демо»), кнопка «Открыть демо».
+  Когда сайт будет готов — поменять `status` на `ready`, подпись кнопки, текст «Сейчас это демо» и вопрос «Почему демо?» в `src/content/apps.ts`.
+  Сцены — настоящие скриншоты (`public/shots/fonts-*.webp`), иконка — favicon сайта. Число шрифтов не указано, чтобы не устаревало. **Проверить текст.**
