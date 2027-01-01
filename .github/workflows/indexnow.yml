@@ -1,9 +1,11 @@
 # После продакшн-деплоя на Vercel сообщает Яндексу и Bing об изменённых страницах (IndexNow).
-# Vercel создаёт в GitHub «deployment» для каждого деплоя; реагируем только на успешный Production.
+# Vercel не создаёт в GitHub события deployment, но ставит на коммит статус «Vercel».
+# Поэтому: пуш в main → ждём Vercel=success на этом коммите → отправляем адреса.
 name: IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       all:
@@ -11,13 +13,38 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Wait for Vercel
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" \
+              --jq '[.statuses[] | select(.context == "Vercel") | .state][0] // "none"') || state=unknown
+            echo "Vercel: $state"
+            case "$state" in
+              success) sleep 20; exit 0 ;; # даём CDN обновиться
+              failure|error) echo "::error::Деплой на Vercel не удался, адреса не отправлены"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Vercel не закончил деплой за 10 минут"
+          exit 1
       - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
